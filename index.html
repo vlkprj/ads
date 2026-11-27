@@ -1312,7 +1312,7 @@ body.no-scroll .bot-fab, body.on-checkout .bot-fab { display: none; }
         <div class="nav-title">Валки, шо там?</div>
     </div>
     <div class="card-group">
-       <div class="in-btn" onclick="openModal('Стандартне', document.getElementById('vsht-std-html').innerHTML, '150 ₴', 'vsht_std', false)">
+       <div class="in-btn" onclick="openModal('Стандартне', document.getElementById('vsht-std-html').innerHTML, '350 ₴', 'vsht_std', false)">
     <div class="in-title"><span class="material-symbols-rounded">campaign</span> Стандартне </div>
     <div class="in-action">Переглянути <span class="material-symbols-rounded arrow">chevron_right</span></div>
 </div>
@@ -1539,7 +1539,7 @@ body.no-scroll .bot-fab, body.on-checkout .bot-fab { display: none; }
                 </div>
             </div>
             <div class="card-group">
-                <div class="in-btn" onclick="openModal('Стандартне', document.getElementById('vsht-std-html').innerHTML, '150 ₴', 'vsht_std', false)">
+                <div class="in-btn" onclick="openModal('Стандартне', document.getElementById('vsht-std-html').innerHTML, '350 ₴', 'vsht_std', false)">
                     <div class="in-title"><span class="material-symbols-rounded" style="color: #007aff;">campaign</span> Стандартна реклама на каналі</div>
                     <div class="in-action">Переглянути <span class="material-symbols-rounded arrow">chevron_right</span></div>
                 </div>
@@ -3190,9 +3190,11 @@ const BF_DEALS = {
     baz_branch_std: { name: 'Гілка Стандарт',      now: [150, 250, 325] },  // 1 / 2 / 3 міс.   (було 300 / 500 / 650)
     baz_max:        { name: 'Max',                 now: [199, 335, 599] },  // 3 / 6 / 12 міс.  (було 299 / 499 / 899)
     pack_bots_plus: { name: 'Реклама в ботах+',    was: 400, now: 280 },
-    baz_pro:        { name: 'Pro',                 now: [130, 220, 390] },  // 3 / 6 / 12 міс.  (було 150 / 250 / 450)
+    baz_pro:        { name: 'Pro',                 now: [115, 190, 340] },  // 3 / 6 / 12 міс.  (було 150 / 250 / 450)
     chat_std:       { name: 'Стандартне в Чатіку', was: 150, now: 130 },
-    baz_lite:       { name: 'Lite',                was: 90,  now: 80 }
+    chat_bot:       { name: 'Реклама в боті (Чатік)', was: 250, now: 225 },
+    vsht_std:       { name: 'Стандартне на каналі', was: 350, now: 150 },  // 350 = нова звичайна ціна (була 150)
+    baz_lite:       { name: 'Lite',                was: 90,  now: 70 }
 };
 
 function bfActive() { return BF_ON && Date.now() < BF_END; }
@@ -3297,7 +3299,8 @@ function bfInit() {
         if (t) t.insertAdjacentHTML('beforeend', `<span class="bf-pill bf-pill-sm">🖤 ${label}</span>`);
     };
     mini('page-bazar', 'до −' + bfTop(['baz_branch_std', 'baz_lite', 'baz_pro', 'baz_max']) + '%');
-    mini('page-chatik', '−' + bfTop(['chat_std']) + '%');
+    mini('page-chatik', 'до −' + bfTop(['chat_std', 'chat_bot']) + '%');
+    mini('page-vsht', '−' + bfTop(['vsht_std']) + '%');
     mini('page-packages', '−' + bfTop(['pack_bots_plus']) + '%');
 
     // 3. ціни в описах (щоб не суперечили кнопці)
@@ -3830,7 +3833,7 @@ const BOT_MODALS = {
     branch_std:    ['page-bazar',    'Гілка Стандарт',       'baz-branch-std-html',   '300 ₴ / міс.',     'baz_branch_std'],
     branch_prem:   ['page-bazar',    'Гілка Premium',        'baz-branch-prem-html',  '450 ₴ / місяць',   'baz_branch_prem'],
     baz_bot:       ['page-bazar',    'Реклама в боті',       'baz-bot-html',          '100 ₴',            'baz_bot'],
-    vsht_std:      ['page-vsht',     'Стандартне',           'vsht-std-html',         '150 ₴',            'vsht_std'],
+    vsht_std:      ['page-vsht',     'Стандартне',           'vsht-std-html',         '350 ₴',            'vsht_std'],
     vsht_info:     ['page-vsht',     'Інфо-пост',            'vsht-info-html',        '250 ₴',            'vsht_info'],
     chat_std:      ['page-chatik',   'Стандартне',           'chat-std-html',         '150 ₴',            'chat_std'],
     chat_btn_std:  ['page-chatik',   'Стандартне + кнопка',  'chat-btn-std-html',     '200 ₴',            'chat_btn_std'],
@@ -3930,7 +3933,7 @@ const BOT_REPLIES = {
     ad_where: () => ({ html: 'Рекламу — де саме хочете розмістити? 📣',
         actions: [ba('campaign', 'На каналі «Валки, шо там?»', 'say', 'vsht'), ba('chat', 'У «Валківському Чатіку»', 'say', 'chatik'), ba('storefront', 'У «Валківському Базарчику»', 'say', 'bazar'), ba('layers', 'Одразу в кількох місцях (пакети)', 'say', 'packages'), ba('quiz', 'Не знаю, допоможіть підібрати', 'quiz')] }),
 
-    vsht: () => ({ fb: true, html: '<b>Канал «Валки, шо там?»</b> (5K підписників) 📣<br><br>• <b>Стандартне</b> — 150 ₴: ваше готове оголошення + закріплення на 24 год<br>• <b>Інфо-пост</b> — 250 ₴: корисний пост, де ваша пропозиція подана ненав’язливо<br>• <b>Міні-інтервʼю</b> — 300 ₴<br>• <b>Інтерактив</b> (вікторина/опитування) та <b>розіграші</b> — є окремо<br><br>За донату від 50 ₴ на місцевий збір репостимо оголошення в «Чатік» безкоштовно.',
+    vsht: () => ({ fb: true, html: '<b>Канал «Валки, шо там?»</b> (5K підписників) 📣<br><br>• <b>Стандартне</b> — 350 ₴: ваше готове оголошення + закріплення на 24 год<br>• <b>Інфо-пост</b> — 250 ₴: корисний пост, де ваша пропозиція подана ненав’язливо<br>• <b>Міні-інтервʼю</b> — 300 ₴<br>• <b>Інтерактив</b> (вікторина/опитування) та <b>розіграші</b> — є окремо<br><br>За донату від 50 ₴ на місцевий збір репостимо оголошення в «Чатік» безкоштовно.',
         actions: [ba('campaign', 'Стандартне', 'modal', 'vsht_std'), ba('feed', 'Інфо-пост', 'modal', 'vsht_info'), ba('list', 'Усі варіанти каналу', 'page', 'page-vsht')] }),
 
     chatik: () => ({ fb: true, html: '<b>Валківський Чатік</b> (5.7K) 💬<br><br>• <b>Стандартне</b> — 150 ₴ (+ закріплення на 24 год)<br>• <b>Стандартне + кнопка</b> — 200 ₴ (кнопка в щоденному повідомленні бота на 2 дні)<br>• <b>Реклама в боті</b> — 250 ₴ на тиждень: кнопка двічі на день (вранці й ввечері)<br>• <b>Діалог у чаті</b> — 250 ₴: ми ставимо цікаві питання у відповідь на вашу рекламу',
@@ -4075,7 +4078,7 @@ function botSend(reply) {
         if (reply.end) botEndTimer = setTimeout(closeBot, 2600);
     }, 550);
 }
-const BF_BOT_IDS = ['prices', 'limits', 'tariffs_new', 'bazar', 'branch', 'chatik', 'packages', 'bot_ad'];
+const BF_BOT_IDS = ['prices', 'limits', 'tariffs_new', 'bazar', 'branch', 'chatik', 'vsht', 'packages', 'bot_ad'];
 function botReply(id) {
     const r = (BOT_REPLIES[id] || BOT_REPLIES.fallback)();
     if (bfActive() && BF_BOT_IDS.includes(id)) r.html += bfBotNote();
